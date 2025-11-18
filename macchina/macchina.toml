@@ -1,0 +1,41 @@
+theme = "Lowband-Catppuccin"
+
+# Focus on CPU/GPU/load/memory/disk + uptime
+long_uptime    = true
+long_shell     = true
+long_kernel    = true
+current_shell  = true
+physical_cores = false
+
+# show = [
+#   "Processor",
+#   "ProcessorLoad",
+#   # "GPU",
+#   "Memory",
+#   "DiskSpace",
+#   "Uptime",
+# ]
+
+
+show = [
+  "Host",
+  # "Machine",
+  "Kernel",
+  "Processor",
+  "GPU",
+  "Uptime",
+  # "Distribution",
+  "OperatingSystem",
+  "DesktopEnvironment",
+  "Packages",
+  "WindowManager",
+  "Shell",
+  "Terminal",
+  #"LocalIP",
+  # "Backlight",
+  # "Resolution",
+  # "Battery",
+  "ProcessorLoad",
+  "Memory",
+  # "DiskSpace",
+]

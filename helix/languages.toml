@@ -1,0 +1,94 @@
+[[language]]
+name = "git-commit"
+rulers = [72]
+soft-wrap.enable = true
+
+[[language]]
+name = "just"
+auto-format = true
+formatter = { command = "just-formatter" }
+
+[[language]]
+name = "toml"
+auto-format = true
+
+[[language]]
+name = "hyprlang"
+scope = "source.hyprlang"
+auto-format = true
+file-types = [ { glob = ".config/hypr/*.conf" }, { glob = ".config/hypr/**/*.conf" } ]
+language-servers = [ "hyprls" ]
+
+[[language]]
+name = "rust"
+scope = "source.rust"
+injection-regex = "rs|rust"
+file-types = ["rs"]
+roots = ["Cargo.toml", "Cargo.lock"]
+shebangs = ["rust-script", "cargo"]
+rulers = [72]
+auto-format = true
+comment-tokens = ["//", "///", "//!"]
+block-comment-tokens = [
+  { start = "/*", end = "*/" },
+  { start = "/**", end = "*/" },
+  { start = "/*!", end = "*/" },
+]
+language-servers = ["rust-analyzer"]
+#formatter = { command = "rustfmt" , args = ["--style-edition", "2024"] }
+indent = { tab-width = 4, unit = "    " }
+# Persist only bacon-ls diagnostics to avoid duplication
+#persistent-diagnostic-sources = ["bacon-ls"]
+
+
+[language.auto-pairs]
+'(' = ')'
+'{' = '}'
+'[' = ']'
+'"' = '"'
+'`' = '`'
+
+[language-server.bacon-ls]
+# Prefer PATH resolution so updates take effect without editing this file
+command = "bacon-ls"
+# Only start the server inside Cargo projects
+required-root-patterns = ["Cargo.toml", "Cargo.lock"]
+# Enable bacon-ls debug logs and backtraces; logs go to ./bacon-ls.log in the project root
+environment = { RUST_LOG = "info", RUST_BACKTRACE = "0", BACON_LS_LOG_CARGO = "info" }
+
+# Initialization options passed to the server
+[language-server.bacon-ls.config]
+# Be explicit (Cargo backend is default from 0.23.0)
+useBaconBackend = true
+updateOnSave = true
+updateOnChange = true
+
+[language-server.rust-analyzer]
+command = "rust-analyzer"
+
+[language-server.rust-analyzer.config]
+checkOnSave = { enable = true }
+diagnostics = { enable = true }
+
+
+[language-server.rust-analyzer.config.cargo]
+targetDir = true
+autoreload = true
+workspace = true
+allTargets = true
+allFeatures = true
+buildScripts = { enable = true }
+procMacro = { enable = true }
+
+[language-server.rust-analyzer.config.check]
+workspace = true
+allFeatures = true
+allTargets = true
+overrideCommand = ["cargo" ,"clippy", "--workspace", "--message-format=json", "--all-targets", "--all-features"]
+
+[language-server.rust-analyzer.diagnostics]
+enable = true
+styleLints = { enable = true }
+
+[language-server.rust-analyzer.experimental]
+enable = false

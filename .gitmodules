@@ -1,0 +1,3 @@
+[submodule "hypr"]
+	path = hypr
+	url = git@github.com:Lowband21/hyprdots.git
