@@ -1,0 +1,114 @@
+version = 3
+[markdown]
+refs_extension = ""
+date_format = "%b %d, %Y"
+
+[library]
+path = "notes"
+date_format = "%y-%m-%d"
+prompt_key_prefix = "prompts/"
+
+[completion]
+link_format = "wiki"
+
+[models.default]
+api_key_env = "OPENROUTER_API_KEY"
+base_url = "https://openrouter.ai/api"
+name = "mistralai/devstral-2512:free"
+
+[models.qwen3-14b]
+api_key_env = "LLAMA_API_KEY"
+base_url = "http://127.0.0.1:8013"
+name = "qwen3-14b"
+
+[models.deepseek-r1-distill-qwen-14b]
+api_key_env = "LLAMA_API_KEY"
+base_url = "http://127.0.0.1:8011"
+name = "deepseek-r1-distill-qwen-14b"
+
+[actions.daily]
+type = "attach"
+title = "Add to Daily Note"
+key_template = "Jrnl_{{today}}_Daily"
+document_template = """
+  # Daily Note - {{today}}
+
+  {{content}}
+
+  ## Journal:
+
+  ## Priorities:
+
+  ## Incoming:
+
+"""
+
+[actions.weekly_review]
+type = "attach" 
+title = "Add to Weekly Review"
+key_template = "weekly-{{today}}"
+document_template = "# Weekly Review - {{today}}\n\n## Notes\n\n{{content}}\n\n## Action Items\n\n- [ ] \n"
+
+[actions.project_ideas]
+type = "attach"
+title = "Add to Project Ideas" 
+key_template = "projects/ideas"
+document_template = "# Project Ideas\n\n{{content}}\n"
+
+[actions.rewrite]
+type = "transform"
+title = "Rewrite"
+model = "default"
+context = "Document"
+prompt_template = """
+Here's a text that I'm going to ask you to edit. The text is marked with {{context_start}}{{context_end}} tag.
+
+The part you'll need to update is marked with {{update_start}}{{update_end}}.
+
+{{context_start}}
+{{context}}
+{{context_end}}
+
+Rewrite the given text to improve clarity and readability.
+"""
+
+[actions.extract]
+type = "extract"
+title = "Extract"
+link_type = "wiki"
+key_template = "{{parent.slug}}_{{slug}}"
+
+[actions.extract_daily]
+type = "extract"
+title = "Extract Daily Note"
+link_type = "wiki"
+key_template = "daily_{{today}}"
+
+[actions.extract_all]
+type = "extract_all"
+title = "Extract all subsections"
+link_type = "wiki"
+key_template = "{{parent.title}}_{{title}}"
+# key_template = "{{id}}"
+
+[actions.inline_section]
+type = "inline"
+title = "Inline section"
+inline_type = "section"
+keep_target = false
+
+[actions.inline_quote]
+type = "inline"
+title = "Inline quote"
+inline_type = "quote"
+keep_target = false
+
+[actions.link]
+type = "link"
+title = "Link word"
+link_type = "wiki"
+key_template = "{{id}}"
+
+[hover]
+preview_length = 20
+include_frontmatter = false

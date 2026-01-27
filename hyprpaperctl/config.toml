@@ -1,0 +1,5 @@
+hyprpaper_conf = "~/dotfiles/hypr/hyprpaper.conf"
+managed_include = "~/dotfiles/hypr/hyprpaperctl.conf"
+state_file = "~/.local/share/hyprpaperctl/state.toml"
+ensure_source = true
+apply_mode = "ipc"

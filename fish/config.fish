@@ -72,6 +72,9 @@ alias z-='zoxide remove'
 ## Other environment
 set -gx YDOTOOL_SOCKET "$HOME/.ydotool_socket"
 
+source /home/lowband/.config/fish/key-bindings.fish
+source /home/lowband/.config/fish/aliases.fish
+
 ## Functions
 
 # hxf: fuzzy-select files via fzf and open in helix
@@ -84,9 +87,6 @@ function hxf
 end
 
 set -gx FZF_CTRL_T_OPTS '--tiebreak=begin,length'
-
-source /home/lowband/.config/fish/key-bindings.fish
-source /home/lowband/.config/fish/aliases.fish
 
 ## Startup utilities
 
@@ -110,7 +110,7 @@ function __weather_dtc_cached
     set -l weather_file "$HOME/.cache/weather_dtc.txt"
 
     if test -f $weather_file
-        uu-cat $weather_file
+        cat $weather_file
     else
         __weather_dtc_refresh
     end

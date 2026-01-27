@@ -1,0 +1,32 @@
+name = "mocha-rose"
+
+# Neutral base (Catppuccin Mocha)
+crust = "#11111b"
+mantle = "#181825"
+base = "#1e1e2e"
+surface0 = "#313244"
+surface1 = "#45475a"
+surface2 = "#585b70"
+overlay0 = "#6c7086"
+overlay1 = "#7f849c"
+overlay2 = "#9399b2"
+text = "#cdd6f4"
+subtext0 = "#a6adc8"
+subtext1 = "#bac2de"
+
+[accent]
+l = 0.78
+c = 0.13
+h = 15.0
+
+[accent2]
+l = 0.74
+c = 0.11
+h = 330.0
+
+[gtk]
+theme = "catppuccin-mocha-mauve-standard+default"
+icon_theme = "Newaita-reborn-deep-purple-dark"
+cursor_theme = "material-light-cursors"
+cursor_size = 32
+

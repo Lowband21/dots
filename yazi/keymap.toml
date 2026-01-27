@@ -1,0 +1,20 @@
+[[mgr.prepend_keymap]]
+on   = [ "g", "c" ]
+run  = "plugin vcs-files"
+desc = "Show Git file changes"
+
+[[mgr.prepend_keymap]]
+on = [ "W", "1" ]
+run = "shell --confirm 'hyprpapercli set --monitor DP-1 --path %s1 --fit cover --apply'"
+desc = "Set DP-1 wallpaper"
+
+[[mgr.prepend_keymap]]
+on = [ "W", "2" ]
+run = "shell --confirm 'hyprpapercli set --monitor DP-2 --path %s1 --fit cover --apply'"
+desc = "Set DP-2 wallpaper"
+
+[[mgr.prepend_keymap]]
+on = [ "W", "3" ]
+run = "shell --confirm 'hyprpapercli set --monitor HDMI-A-1 --path %s1 --fit cover --apply'"
+desc = "Set HDMI-A-1 wallpaper"
+

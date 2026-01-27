@@ -18,6 +18,10 @@ if type -q uu-cat
     alias cat=uu-cat
 end
 
+if type -q skim
+    alias fzf=skim
+end
+
 # yay/paru: if yay is missing but paru exists, alias yay to paru
 if not test -x /usr/bin/yay
     if test -x /usr/bin/paru
@@ -73,9 +77,6 @@ alias rip="expac --timefmt='%Y-%m-%d %T' '%l\t%n %v' | sort | tail -200 | nl"
 # Clipboard
 alias clip wl-copy
 alias clipf "wl-copy < "
-
-# Claude
-alias claude="/home/lowband/.claude/local/claude"
 
 # Project navigation helpers
 alias fx='cd ~/devs/ferrex'

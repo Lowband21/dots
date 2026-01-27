@@ -36,6 +36,7 @@ enable=true
 auto-signature-help = true
 # Show LSP messages in the status line
 display-messages = true
+display-inlay-hints = true
 
 [editor.statusline]
 left = ["mode", "spinner", "version-control", "file-modification-indicator", "read-only-indicator"]
@@ -60,10 +61,10 @@ max-diagnostics = 20
 C-s = ":w" # Maps Ctrl-s to the typable command :w which is an alias for :write (save file)
 A-s = ":toggle-option auto-save.after-delay.enable"
 
-C-o = ":open ~/.config/helix/config.toml" # Maps Ctrl-o to opening of the helix config file
 a = "move_char_left" # Maps the 'a' key to the move_char_left command
 "C-." = "code_action"          # quick-fix menu under cursor
 
 [keys.normal.space]
 "," = ":toggle inline-diagnostics.other-lines warning"
 "." = ":toggle inline-diagnostics.other-lines error"
+"o" = ":open ~/.config/helix/config.toml"

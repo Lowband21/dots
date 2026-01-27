@@ -1,0 +1,30 @@
+[[plugin.prepend_previewers]]
+url = "^(/home.*.rs)$"
+run = 'piper -- (bat --diff --wrap never --terminal-width "$w" --tabs 1 --no-pager --color always --style header,header-filesize,numbers,snip,changes "$1" && echo "$1" && bat --wrap auto --terminal-width "$w" --no-pager --color always --style changes,numbers "$1")'
+
+[[plugin.prepend_fetchers]]
+id   = "git"
+url = "*"
+run  = "git"
+
+[[plugin.prepend_fetchers]]
+id   = "git"
+url = "*/"
+run  = "git"
+
+# [[plugin.prepend_previewers]]
+# url = "*.rs"
+# run = 'piper -- git diff --cached "$1"'
+# # run = 'piper -- echo "Staged Changes: \n" && git diff --cached "$1" && echo "\n\n Not Staged: \n" && git diff "$1"'
+
+# [[plugin.prepend_previewers]]
+# url = "*.csv"
+# run = 'piper -- bat -p --color=always "$1"'
+
+# [[plugin.prepend_previewers]]
+# url = "*.log"
+# run = 'piper -- bat -p --color=always "$1"'
+
+# [[plugin.prepend_previewers]]
+# url = "*.md"
+# run = 'piper -- CLICOLOR_FORCE=1 glow -w=$w -s=dark "$1"'
